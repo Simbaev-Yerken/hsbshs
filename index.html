@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>100-ENGLISH — Learn English with Foxy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">🦊 <span>100-ENGLISH</span></div>
+    <div class="tag" data-i18n="tag">Learn English with Foxy</div>
+  </div>
+
+  <div class="controls">
+    <div class="lang-wrap">
+      <select id="langSelect" aria-label="language select">
+        <option value="en">English</option>
+        <option value="ru">Русский</option>
+        <option value="kk">Қазақша</option>
+      </select>
+    </div>
+
+    <button id="menuBtn" class="hamburger" aria-label="menu" title="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<nav id="sideMenu" class="sidemenu" aria-hidden="true">
+  <ul>
+    <li><button class="tabBtn" data-tab="home">🏠 <span data-i18n="home">Home</span></button></li>
+    <li><button class="tabBtn" data-tab="words">📚 <span data-i18n="words">100 words</span></button></li>
+    <li><button class="tabBtn" data-tab="bot">🤖 <span data-i18n="bot">Foxy (AI)</span></button></li>
+    <li><button class="tabBtn" data-tab="games">🎮 <span data-i18n="games">Games</span></button></li>
+    <li><button id="closeMenu" class="closeMenu">✕ <span data-i18n="close">Close</span></button></li>
+  </ul>
+</nav>
+
+<main class="container">
+
+  <!-- HOME -->
+  <section id="home" class="tab active">
+    <div class="hero">
+      <div class="hero-left">
+        <h1 id="greeting" class="big">Hi! I'm Foxy — welcome to 100-ENGLISH 🎉</h1>
+        <p id="heroText" class="lead">Learn 100 essential English words, chat with Foxy (AI) and play fun mini-games. Choose your language above.</p>
+
+        <div class="info-card" id="aboutCard">
+          <h3 data-i18n="about_title">About this site</h3>
+          <p id="aboutText">100-ENGLISH — a friendly small project to learn 100 useful English words, practice with a bot and play simple games. Designed for school projects.</p>
+        </div>
+
+        <div class="hint">
+          <small id="hintText" data-i18n="hint">Open the menu (☰) — choose 100 words, Foxy (AI) or Games.</small>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="foxy-frame">
+          <!-- put your main image in img/foxy_main.png -->
+          <img src="img/foxy_main.png" alt="Foxy smiling" id="imgMain" class="foxy-img"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORDS -->
+  <section id="words" class="tab">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 data-i18n="words">100 Words</h2>
+        <img src="img/foxy_like.png" alt="Foxy like" class="panel-foxy"/>
+      </div>
+
+      <div class="words-controls">
+        <input id="searchWord" placeholder="Search…" aria-label="search words" />
+        <button id="shuffleWords" class="small" title="Shuffle">🔀</button>
+      </div>
+
+      <div id="wordsList" class="wordsList" aria-live="polite"></div>
+      <div class="panel-foot">
+        <button id="loadMore" class="small">Load more</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOT -->
+  <section id="bot" class="tab">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 data-i18n="bot">Foxy — AI helper</h2>
+        <img src="img/foxy_headphones.png" alt="Foxy with headphones" class="panel-foxy"/>
+      </div>
+
+      <div id="chatWrap" class="chatWrap">
+        <div id="chatArea" class="chatArea" aria-live="polite">
+          <div class="chatMessage bot" data-i18n="bot_welcome">Hello — ask me about English!</div>
+        </div>
+
+        <div class="chatControls">
+          <input id="userMsg" placeholder="Type your question..." aria-label="chat input"/>
+          <button id="sendMsg" class="primary">Send</button>
+        </div>
+
+        <div class="chatFooter">
+          <small id="chatStatus">⚙️ Not connected to AI</small>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GAMES -->
+  <section id="games" class="tab">
+    <div class="panel">
+      <div class="panel-head">
+        <h2 data-i18n="games">Games</h2>
+        <img src="img/foxy_fun.png" alt="Foxy fun" class="panel-foxy"/>
+      </div>
+
+      <div class="gamesGrid">
+        <div class="gameCard">
+          <h3>1) Multiple choice (10 q)</h3>
+          <p data-i18n="game1_desc">Choose the right translation.</p>
+          <button class="primary startGame" data-game="1">Start</button>
+        </div>
+
+        <div class="gameCard">
+          <h3>2) Write translation (10 q)</h3>
+          <p data-i18n="game2_desc">Type the correct translation.</p>
+          <button class="primary startGame" data-game="2">Start</button>
+        </div>
+
+        <div class="gameCard">
+          <h3>3) Emoji guess</h3>
+          <p data-i18n="game3_desc">Choose the matching word for the emoji.</p>
+          <button class="primary startGame" data-game="3">Start</button>
+        </div>
+      </div>
+
+      <div id="gameArea" class="gameArea"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <small>© 100-ENGLISH — made with ❤️</small>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
